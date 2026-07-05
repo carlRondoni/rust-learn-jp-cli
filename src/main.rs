@@ -13,7 +13,7 @@ use std::{
 fn main() {
     clearscreen::clear().unwrap();
     println!("Welcome to rust-learn-jp-cli");
-    println!("select Hiragana (h) or Katakana (k)");
+    println!("Please select mode: k (train kana)");
 
     let mut input = String::new();
     io::stdin().read_line(&mut input).unwrap();
