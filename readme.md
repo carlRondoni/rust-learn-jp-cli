@@ -1,6 +1,6 @@
 # Train Japanese CLI
 
-This is a CLI for training Japanese on your terminal.
+A terminal quiz to practice Japanese. Currently hiragana and katakana, with more modes planned.
 
 ## Requirements
 
