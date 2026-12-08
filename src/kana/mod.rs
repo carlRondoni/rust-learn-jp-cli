@@ -1,8 +1,9 @@
+pub mod hiragana;
 pub mod kana_mode;
-mod hiragana;
 mod kana_struct;
 pub mod katakana;
 mod script;
+mod session;
 
 #[cfg(test)]
 mod test_utils;

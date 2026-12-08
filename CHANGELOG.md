@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 - 2026-12-08
+
+- Full mode: every kana of a script once, scored over the whole script.
+- Mode menu before choosing the script.
+- Ctrl+C exits right away and shows the results.
+
 ## 1.0.0 - 2026-12-08
 
 First stable version.
