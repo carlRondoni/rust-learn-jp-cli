@@ -1,5 +1,5 @@
 use rand::{self, seq::IndexedRandom};
-use rust_learn_jp_cli::kana;
+use rust_learn_jp_cli::{kana::Script, score};
 use std::{
     io::{self, Write},
     sync::{
@@ -18,17 +18,15 @@ fn main() {
     let mut input = String::new();
     io::stdin().read_line(&mut input).unwrap();
 
-    let kana;
-    if input.trim().to_lowercase() == "h" {
-        println!("Hiragana selected. Ctrl+C to exit anytime, answer last question before.");
-        kana = kana::hiragana::hiragana();
-    } else if input.trim().to_lowercase() == "k" {
-        println!("Katakana selected. Ctrl+C to exit anytime, answer last question before.");
-        kana = kana::katakana::katakana();
-    } else {
+    let Some(script) = Script::from_input(&input) else {
         println!("Invalid input");
         return;
-    }
+    };
+    println!(
+        "{} selected. Press Ctrl+C and answer the current question to exit.",
+        script.name()
+    );
+    let kana = script.table();
 
     let running = Arc::new(AtomicBool::new(true));
     let r = running.clone();
@@ -58,21 +56,20 @@ fn main() {
         io::stdout().flush().unwrap();
 
         let mut input = String::new();
-        if io::stdin().read_line(&mut input).is_err() {
+        if matches!(io::stdin().read_line(&mut input), Ok(0) | Err(_)) {
             break;
         }
 
         let elapsed = start.elapsed();
 
-        let input = input.trim().to_lowercase();
         total += 1;
 
-        if kana_item.romaji.iter().any(|r| *r == input) || input == kana_item.written {
+        if kana_item.is_correct(&input) {
             println!("Correct!");
             successes += 1;
         } else {
             println!(
-                "Incorrect. This character is written like '{}' and in romanji '{}'",
+                "Incorrect. This character is written like '{}' and in romaji '{}'",
                 kana_item.written,
                 kana_item.romaji.join(", ")
             );
@@ -89,11 +86,7 @@ fn main() {
     println!("Successes: {successes}");
     println!("Errors: {errors}");
 
-    let percent = if total > 0 {
-        (successes as f64 / total as f64) * 100.0
-    } else {
-        0.0
-    };
+    let percent = score::percentage(successes, total);
 
     println!("Overall Knowledge: {:.2}%", percent);
 }
