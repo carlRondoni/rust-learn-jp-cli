@@ -23,7 +23,7 @@ fn main() {
         return;
     };
     println!(
-        "{} selected. Ctrl+C to exit anytime, answer last question before.",
+        "{} selected. Press Ctrl+C and answer the current question to exit.",
         script.name()
     );
     let kana = script.table();
