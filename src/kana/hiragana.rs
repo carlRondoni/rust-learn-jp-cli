@@ -66,7 +66,7 @@ pub fn hiragana() -> Vec<Kana> {
         Kana::new(vec!["ge"], "ge", "げ"),
         Kana::new(vec!["go"], "go", "ご"),
         // Z/J
-        Kana::new(vec!["za"], "za", "ず"),
+        Kana::new(vec!["za"], "za", "ざ"),
         Kana::new(vec!["ji"], "ji", "じ"),
         Kana::new(vec!["zu"], "zu", "ず"),
         Kana::new(vec!["ze"], "ze", "ぜ"),
@@ -111,20 +111,51 @@ pub fn hiragana() -> Vec<Kana> {
         Kana::new(vec!["rya"], "rya", "りゃ"),
         Kana::new(vec!["ryu"], "ryu", "りゅ"),
         Kana::new(vec!["ryo"], "ryo", "りょ"),
-        Kana::new(vec!["gya"], "gya", "ぎゃ"),
-        Kana::new(vec!["gyu"], "gyu", "ぎゅ"),
-        Kana::new(vec!["gyo"], "gyo", "ぎょ"),
-        Kana::new(vec!["jya"], "jya", "じゃ"),
-        Kana::new(vec!["jyu"], "jyu", "じゅ"),
-        Kana::new(vec!["jyo"], "jyo", "じょ"),
-        Kana::new(vec!["jya"], "dya", "ぢゃ"),
-        Kana::new(vec!["jyu"], "dyu", "ぢゅ"),
-        Kana::new(vec!["jyo"], "dyo", "ぢょ"),
-        Kana::new(vec!["bya"], "bya", "びゃ"),
-        Kana::new(vec!["byu"], "byu", "びゅ"),
-        Kana::new(vec!["byo"], "byo", "びょ"),
-        Kana::new(vec!["pya"], "pya", "ぴゃ"),
-        Kana::new(vec!["pyu"], "pyu", "ぴゅ"),
-        Kana::new(vec!["pyo"], "pyo", "ぴょ"),
+        Kana::new(vec!["gya"], "gya", "ぎゃ"),
+        Kana::new(vec!["gyu"], "gyu", "ぎゅ"),
+        Kana::new(vec!["gyo"], "gyo", "ぎょ"),
+        Kana::new(vec!["jya", "ja"], "jya", "じゃ"),
+        Kana::new(vec!["jyu", "ju"], "jyu", "じゅ"),
+        Kana::new(vec!["jyo", "jo"], "jyo", "じょ"),
+        Kana::new(vec!["jya", "ja"], "dya", "ぢゃ"),
+        Kana::new(vec!["jyu", "ju"], "dyu", "ぢゅ"),
+        Kana::new(vec!["jyo", "jo"], "dyo", "ぢょ"),
+        Kana::new(vec!["bya"], "bya", "びゃ"),
+        Kana::new(vec!["byu"], "byu", "びゅ"),
+        Kana::new(vec!["byo"], "byo", "びょ"),
+        Kana::new(vec!["pya"], "pya", "ぴゃ"),
+        Kana::new(vec!["pyu"], "pyu", "ぴゅ"),
+        Kana::new(vec!["pyo"], "pyo", "ぴょ"),
     ]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::hiragana;
+    use crate::kana::test_utils;
+
+    #[test]
+    fn characters_are_unique_and_of_this_script() {
+        test_utils::check_characters(&hiragana(), 'ぁ'..='ゖ');
+    }
+
+    #[test]
+    fn readings_are_well_formed() {
+        test_utils::check_format(&hiragana());
+    }
+
+    #[test]
+    fn base_kana_have_the_expected_readings() {
+        test_utils::check_base_readings(&hiragana(), str::to_string);
+    }
+
+    #[test]
+    fn has_every_combination() {
+        test_utils::check_combinations(&hiragana(), str::to_string);
+    }
+
+    #[test]
+    fn accepts_both_spellings_of_ja_ju_jo() {
+        test_utils::check_ja_ju_jo(&hiragana(), str::to_string);
+    }
 }

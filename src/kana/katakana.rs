@@ -3,7 +3,7 @@ use crate::kana::kana_struct::Kana;
 pub fn katakana() -> Vec<Kana> {
     vec![
         // Vocals
-        Kana::new(vec!["a"],"a", "ア"),
+        Kana::new(vec!["a"], "a", "ア"),
         Kana::new(vec!["i"], "i", "イ"),
         Kana::new(vec!["u"], "u", "ウ"),
         Kana::new(vec!["e"], "e", "エ"),
@@ -18,7 +18,7 @@ pub fn katakana() -> Vec<Kana> {
         Kana::new(vec!["sa"], "sa", "サ"),
         Kana::new(vec!["shi"], "shi", "シ"),
         Kana::new(vec!["su"], "su", "ス"),
-        Kana::new(vec!["se"], "se", "セ"),        
+        Kana::new(vec!["se"], "se", "セ"),
         Kana::new(vec!["so"], "so", "ソ"),
         // T
         Kana::new(vec!["ta"], "ta", "タ"),
@@ -39,7 +39,7 @@ pub fn katakana() -> Vec<Kana> {
         Kana::new(vec!["he"], "he", "ヘ"),
         Kana::new(vec!["ho"], "ho", "ホ"),
         // M
-        Kana::new(vec!["ma"], "ma", "マ"),        
+        Kana::new(vec!["ma"], "ma", "マ"),
         Kana::new(vec!["mi"], "mi", "ミ"),
         Kana::new(vec!["mu"], "mu", "ム"),
         Kana::new(vec!["me"], "me", "メ"),
@@ -63,38 +63,38 @@ pub fn katakana() -> Vec<Kana> {
         Kana::new(vec!["ga"], "ga", "ガ"),
         Kana::new(vec!["gi"], "gi", "ギ"),
         Kana::new(vec!["gu"], "gu", "グ"),
-        Kana::new(vec!["ge"], "ge", "ケ"),
-        Kana::new(vec!["go"], "go", "コ"),
+        Kana::new(vec!["ge"], "ge", "ゲ"),
+        Kana::new(vec!["go"], "go", "ゴ"),
         // Z/J
         Kana::new(vec!["za"], "za", "ザ"),
-        Kana::new(vec!["ji"], "ji", "ジ"),
-        Kana::new(vec!["zu"], "zu", "ズ"),
-        Kana::new(vec!["ze"], "ze", "セ"),
-        Kana::new(vec!["zo"], "zo", "ソ"),
+        Kana::new(vec!["ji"], "ji", "ジ"),
+        Kana::new(vec!["zu"], "zu", "ズ"),
+        Kana::new(vec!["ze"], "ze", "ゼ"),
+        Kana::new(vec!["zo"], "zo", "ゾ"),
         // D
-        Kana::new(vec!["da"], "da", "ダ"),
-        Kana::new(vec!["ji"], "di", "ヂ"),
-        Kana::new(vec!["zu"], "du", "ヅ"),
-        Kana::new(vec!["de"], "de", "デ"),
-        Kana::new(vec!["do"], "do", "ド"),
+        Kana::new(vec!["da"], "da", "ダ"),
+        Kana::new(vec!["ji"], "di", "ヂ"),
+        Kana::new(vec!["zu"], "du", "ヅ"),
+        Kana::new(vec!["de"], "de", "デ"),
+        Kana::new(vec!["do"], "do", "ド"),
         // B
-        Kana::new(vec!["ba"], "ba", "バ"),
-        Kana::new(vec!["bi"], "bi", "ビ"),
-        Kana::new(vec!["bu"], "bu", "ブ"),
-        Kana::new(vec!["be"], "be", "ベ"),
-        Kana::new(vec!["bo"], "bo", "ボ"),
+        Kana::new(vec!["ba"], "ba", "バ"),
+        Kana::new(vec!["bi"], "bi", "ビ"),
+        Kana::new(vec!["bu"], "bu", "ブ"),
+        Kana::new(vec!["be"], "be", "ベ"),
+        Kana::new(vec!["bo"], "bo", "ボ"),
         // P
-        Kana::new(vec!["pa"], "pa", "パ"),
-        Kana::new(vec!["pi"], "pi", "ピ"),
-        Kana::new(vec!["pu"], "pu", "プ"),
-        Kana::new(vec!["pe"], "pe", "ペ"),
-        Kana::new(vec!["po"], "po", "ポ"),
+        Kana::new(vec!["pa"], "pa", "パ"),
+        Kana::new(vec!["pi"], "pi", "ピ"),
+        Kana::new(vec!["pu"], "pu", "プ"),
+        Kana::new(vec!["pe"], "pe", "ペ"),
+        Kana::new(vec!["po"], "po", "ポ"),
         // BW
-        Kana::new(vec!["bwa"], "va", "ヴぁ"),
-        Kana::new(vec!["bwi"], "vi", "ヴぃ"),
+        Kana::new(vec!["bwa"], "va", "ヴァ"),
+        Kana::new(vec!["bwi"], "vi", "ヴィ"),
         Kana::new(vec!["bwu"], "vu", "ヴ"),
-        Kana::new(vec!["bwe"], "ve", "ヴぇ"),
-        Kana::new(vec!["bwo"], "vo", "ヴぉ"),
+        Kana::new(vec!["bwe"], "ve", "ヴェ"),
+        Kana::new(vec!["bwo"], "vo", "ヴォ"),
         // Combinations
         Kana::new(vec!["kya"], "kya", "キャ"),
         Kana::new(vec!["kyu"], "kyu", "キュ"),
@@ -117,21 +117,21 @@ pub fn katakana() -> Vec<Kana> {
         Kana::new(vec!["rya"], "rya", "リャ"),
         Kana::new(vec!["ryu"], "ryu", "リュ"),
         Kana::new(vec!["ryo"], "ryo", "リョ"),
-        Kana::new(vec!["gya"], "gya", "ギャ"),
-        Kana::new(vec!["gyu"], "gyu", "ギュ"),
-        Kana::new(vec!["gyo"], "gyo", "ギョ"),
-        Kana::new(vec!["jya"], "jya", "ジャ"),
-        Kana::new(vec!["jyu"], "jyu", "ジュ"),
-        Kana::new(vec!["jyo"], "jyo", "ジョ"),
-        Kana::new(vec!["jya"], "dya", "デャ"),
-        Kana::new(vec!["jyu"], "dyu", "デュ"),
-        Kana::new(vec!["jyo"], "dyo", "デョ"),
-        Kana::new(vec!["bya"], "bya", "ビャ"),
-        Kana::new(vec!["byu"], "byu", "ビュ"),
-        Kana::new(vec!["byo"], "byo", "ビョ"),
-        Kana::new(vec!["pya"], "pya", "ピャ"),
-        Kana::new(vec!["pyu"], "pyu", "ピュ"),
-        Kana::new(vec!["pyo"], "pyo", "ピョ"),
+        Kana::new(vec!["gya"], "gya", "ギャ"),
+        Kana::new(vec!["gyu"], "gyu", "ギュ"),
+        Kana::new(vec!["gyo"], "gyo", "ギョ"),
+        Kana::new(vec!["jya", "ja"], "jya", "ジャ"),
+        Kana::new(vec!["jyu", "ju"], "jyu", "ジュ"),
+        Kana::new(vec!["jyo", "jo"], "jyo", "ジョ"),
+        Kana::new(vec!["jya", "ja"], "dya", "ヂャ"),
+        Kana::new(vec!["jyu", "ju"], "dyu", "ヂュ"),
+        Kana::new(vec!["jyo", "jo"], "dyo", "ヂョ"),
+        Kana::new(vec!["bya"], "bya", "ビャ"),
+        Kana::new(vec!["byu"], "byu", "ビュ"),
+        Kana::new(vec!["byo"], "byo", "ビョ"),
+        Kana::new(vec!["pya"], "pya", "ピャ"),
+        Kana::new(vec!["pyu"], "pyu", "ピュ"),
+        Kana::new(vec!["pyo"], "pyo", "ピョ"),
         Kana::new(vec!["fa"], "fa", "ファ"),
         Kana::new(vec!["fi"], "fi", "フィ"),
         Kana::new(vec!["fe"], "fe", "フェ"),
@@ -149,6 +149,37 @@ pub fn katakana() -> Vec<Kana> {
         Kana::new(vec!["dwu"], "dwu", "ドゥ"),
         Kana::new(vec!["she"], "she", "シェ"),
         Kana::new(vec!["je"], "je", "ジェ"),
-        Kana::new(vec!["che"], "che", "チェ"),    
+        Kana::new(vec!["che"], "che", "チェ"),
     ]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::katakana;
+    use crate::kana::test_utils;
+
+    #[test]
+    fn characters_are_unique_and_of_this_script() {
+        test_utils::check_characters(&katakana(), 'ァ'..='ヺ');
+    }
+
+    #[test]
+    fn readings_are_well_formed() {
+        test_utils::check_format(&katakana());
+    }
+
+    #[test]
+    fn base_kana_have_the_expected_readings() {
+        test_utils::check_base_readings(&katakana(), test_utils::to_katakana);
+    }
+
+    #[test]
+    fn has_every_combination() {
+        test_utils::check_combinations(&katakana(), test_utils::to_katakana);
+    }
+
+    #[test]
+    fn accepts_both_spellings_of_ja_ju_jo() {
+        test_utils::check_ja_ju_jo(&katakana(), test_utils::to_katakana);
+    }
 }

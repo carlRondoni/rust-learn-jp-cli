@@ -1,6 +1,6 @@
 # Train Japanese CLI
 
-This is a CLI for train Japanese on your terminal.
+This is a CLI for training Japanese on your terminal.
 
 ## Requirements
 
@@ -14,7 +14,7 @@ cargo run
 
 ## Features
 
-- Select from Hiragana and Katana in endless mode.
+- Select from Hiragana and Katakana in endless mode.
 - Includes basic, dakuten, handakuten and combinations.
 - answer with romaji or written character.
 
@@ -22,4 +22,4 @@ cargo run
 
 - select between basic, dakuten, handakuten, combinations or all.
 - endless mode and full mode.
-- train writting verbs tense and negation.
+- train writing verbs tense and negation.

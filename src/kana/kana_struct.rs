@@ -16,4 +16,35 @@ impl Kana {
             character,
         }
     }
+
+    pub fn is_correct(&self, input: &str) -> bool {
+        let input = input.trim().to_lowercase();
+        self.romaji.iter().any(|r| *r == input) || input == self.written
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn wo() -> Kana {
+        Kana::new(["o"], "wo", "を")
+    }
+
+    #[test]
+    fn accepts_reading_and_typed_spelling() {
+        assert!(wo().is_correct("o"));
+        assert!(wo().is_correct("wo"));
+    }
+
+    #[test]
+    fn ignores_case_and_surrounding_whitespace() {
+        assert!(wo().is_correct(" WO\n"));
+    }
+
+    #[test]
+    fn rejects_other_input() {
+        assert!(!wo().is_correct("wa"));
+        assert!(!wo().is_correct(""));
+    }
 }
