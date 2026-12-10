@@ -1,6 +1,6 @@
 # Train Japanese CLI
 
-A terminal quiz to practice Japanese. Currently hiragana and katakana, with more modes planned.
+This is a CLI for training Japanese on your terminal.
 
 ## Requirements
 
@@ -8,11 +8,20 @@ A terminal quiz to practice Japanese. Currently hiragana and katakana, with more
 
 ## Usage
 
+Install the latest release without cloning the repository:
+
+```bash
+cargo install --locked --git https://github.com/carlRondoni/rust-learn-jp-cli --tag v1.1.0
+rust-learn-jp-cli
+```
+
+From a clone of the repository, run it with:
+
 ```bash
 cargo run
 ```
 
-To install it and run it from any folder:
+Or install it to run it from any folder:
 
 ```bash
 make install
@@ -20,9 +29,18 @@ make install
 
 ## How to play
 
-1. Choose Hiragana (`h`) or Katakana (`k`) and press Enter.
-2. Type how the character on screen is read and press Enter.
-3. You see whether it was correct and how long you took. The next question appears after 4 seconds.
+1. Choose the mode: train kana (`k`).
+2. Choose Hiragana (`h`) or Katakana (`k`).
+3. Choose Endless (`e`) or Full (`f`).
+4. Type how the character on screen is read and press Enter.
+5. You see whether it was correct and how long you took. The next question appears after 4 seconds.
+
+Press Enter after each choice.
+
+### Modes
+
+- **Endless:** random kana until you exit. The score is over the questions you answered.
+- **Full:** every kana of the chosen script, once each, in random order. The score is over the whole script, also if you exit early.
 
 ```text
 How do you read?
@@ -37,15 +55,14 @@ Both the reading and the way it is typed on a keyboard are accepted. For example
 
 ### Exit
 
-- **Ctrl+C**, then answer the current question to see your results.
-- **Ctrl+D** on an empty line shows your results right away, without counting the current question.
+Press **Ctrl+C** at any time, or **Ctrl+D** on an empty line, to see your results. An unanswered question does not count as answered.
 
 ## Features
 
-- Select from Hiragana and Katakana in endless mode.
+- Select from Hiragana and Katakana, in endless or full mode.
 - Includes basic, dakuten, handakuten and combinations.
 - Answer with the reading (romaji) or the keyboard spelling.
-- Results at the end: total questions, successes, errors and percentage.
+- Results at the end: questions answered, successes, errors and percentage.
 
 ## Development
 
@@ -62,7 +79,6 @@ make install  # install the binary
 ## Next Steps
 
 - select between basic, dakuten, handakuten, combinations or all.
-- endless mode and full mode.
 - train writing verbs tense and negation.
 
 ## License

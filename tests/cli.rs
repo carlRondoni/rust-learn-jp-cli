@@ -35,14 +35,24 @@ fn run(input: &str) -> String {
 
 #[test]
 fn end_of_input_shows_results_without_counting_the_question() {
-    let output = run("h\n");
-    assert!(output.contains("Hiragana selected"));
+    let output = run("k\nh\ne\n");
+    assert!(output.contains("Hiragana Endless selected"));
     assert!(output.contains("Total questions: 0"));
 }
 
 #[test]
-fn invalid_selection_exits() {
-    let output = run("x\n");
-    assert!(output.contains("Invalid input"));
-    assert!(!output.contains("How do you read?"));
+fn full_mode_reports_progress_over_the_whole_table() {
+    let output = run("k\nk\nf\n");
+    assert!(output.contains("Katakana Full selected"));
+    assert!(output.contains("Kana 1/130"));
+    assert!(output.contains("Answered: 0/130"));
+}
+
+#[test]
+fn invalid_selection_exits_from_every_menu() {
+    for input in ["x\n", "k\nx\n", "k\nh\nx\n"] {
+        let output = run(input);
+        assert!(output.contains("Invalid input"), "{input:?}");
+        assert!(!output.contains("How do you read?"), "{input:?}");
+    }
 }
